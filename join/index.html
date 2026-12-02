@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Add a store to Refill Me</title>
+  <meta name="description" content="Scan a store's code to add it to your Refill Me account.">
+  <meta name="theme-color" content="#2f7a52">
+  <link rel="icon" href="../assets/img/favicon-64.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+    /* Where a scanned QR code lands when the app is not installed, or on a
+       desktop. With the app installed on an iPhone, iOS opens the app on
+       this URL instead and this page is never seen. */
+    .join { min-height: 80vh; display: grid; place-items: center; padding: 32px 0; }
+    .join .card { width: min(460px, 100%); text-align: center; padding: 32px 26px; }
+    .join .mark { width: 72px; height: 72px; border-radius: 20px; background: var(--green); display: grid; place-items: center; margin: 0 auto 18px; }
+    .join .mark svg { width: 44px; height: 44px; color: #fff; }
+    .join h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .join .store { font-size: 19px; font-weight: 700; color: var(--green); margin: 0 0 4px; }
+    .join p { color: var(--muted); margin: 0 0 20px; }
+    .join .actions { display: grid; gap: 10px; }
+    .join .code { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/img/icon-512.png" alt="" width="32" height="32">Refill Me</a>
+    </div>
+  </header>
+
+  <main class="wrap join">
+    <div class="card">
+      <div class="mark">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M31 54 A19 19 0 0 1 60.9 38.4" stroke-width="9"/>
+          <path d="M69.1 46.3 L68.4 31.4 L54.2 45.6 Z" fill="currentColor" stroke="none"/>
+          <path d="M15 54 H85 L79 86 H21 Z" fill="currentColor" stroke="currentColor" stroke-width="6"/>
+          <path d="M38 63 V77 M50 63 V77 M62 63 V77" stroke="var(--green)" stroke-width="5"/>
+        </svg>
+      </div>
+      <h1>Add this store</h1>
+      <p class="store" data-store-name hidden></p>
+      <p>Set up a refill and this store will have your regular groceries ready on the day.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-block" data-open-app href="../app/">Open in Refill Me</a>
+        <a class="btn btn-ghost btn-block" data-open-web href="../app/">Continue in the browser</a>
+      </div>
+      <p class="code" data-code hidden></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong style="color:var(--ink)">Refill Me</strong> &middot; Houston, Texas</div>
+      <nav><a href="../">Home</a><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a></nav>
+    </div>
+  </footer>
+
+  <script>
+    // The QR code encodes /join/?s=<slug>. A slug is lower case words joined
+    // by hyphens, so it doubles as a readable store name on this page.
+    (function () {
+      var slug = new URLSearchParams(location.search).get("s") || "";
+      slug = slug.replace(/[^a-zA-Z0-9-]/g, "").slice(0, 80);
+      if (!slug) return;
+
+      var pretty = slug.split("-").filter(Boolean).reduce(function (out, w) {
+        // A lone "s" came from an apostrophe: "lou-s-caribbean" is Lou's.
+        if (w === "s" && out.length) { out[out.length - 1] += "'s"; return out; }
+        var small = w.length <= 2 && /^[a-z]+$/.test(w);
+        out.push(small ? w : w.charAt(0).toUpperCase() + w.slice(1));
+        return out;
+      }, []).join(" ");
+      var nameEl = document.querySelector("[data-store-name]");
+      nameEl.textContent = pretty;
+      nameEl.hidden = false;
+
+      var codeEl = document.querySelector("[data-code]");
+      codeEl.textContent = "Store code: " + slug;
+      codeEl.hidden = false;
+
+      // The app's own scheme, for an iPhone that has the app but reached this
+      // page anyway (an older iOS, or a link opened inside another app).
+      document.querySelector("[data-open-app]").href = "refill4me://join/" + encodeURIComponent(slug);
+      document.querySelector("[data-open-web]").href = "../app/#/join/" + encodeURIComponent(slug);
+    })();
+  </script>
+</body>
+</html>

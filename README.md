@@ -18,11 +18,17 @@ assets/              styles, icons, screenshots
 `app/` is a hash-routed single page app on supabase-js, sharing the backend
 in the `refill4me` repo with the iPhone app. Same accounts, same orders.
 
-With empty keys in `config.js`, or with `?demo` on the URL, it runs on an
-in-browser twin of the backend with the pilot catalogue: sign in as
-`amaka@example.com` (shopper) or `owner@example.com` (store) with the password
-`password`. Nothing leaves the browser. `app/pilot-catalogue.js` is generated
-from the seed migration by `refill4me/scripts/sync-pilot-catalogue.py`.
+## Demo mode
+
+Add `?demo` to the URL, as in <https://refill4me.com/app/?demo>, and the app
+runs on an in-browser twin of the backend with the pilot catalogue. The
+sign-in screen names the two demo accounts to use. Nothing leaves the browser
+and no account is real, so this is the only safe way to show the app.
+
+Do not put live credentials in this file: it is public. Real accounts live in
+the backend and their passwords are held outside the repo.
+`app/pilot-catalogue.js` is generated from the seed migration by
+`refill4me/scripts/sync-pilot-catalogue.py`.
 
 ## Local preview
 

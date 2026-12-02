@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["T27289T9P3.com.refill4me.app"],
+        "components": [
+          { "/": "/join/*", "comment": "A store's QR code and printed join link" }
+        ]
+      }
+    ]
+  }
+}

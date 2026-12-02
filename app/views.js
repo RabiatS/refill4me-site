@@ -518,7 +518,9 @@ function store(s) {
   if (tab === "settings") {
     const st = s.stores.find((x) => x.id === s.profile?.store_id);
     if (!st) return `${seg}${emptyState(I.store, "No store on this account", "")}`;
-    const joinUrl = `${location.origin}${location.pathname.replace(/[^/]*$/, "")}#/join/${st.slug ?? st.id}`;
+    // The site's join page, a real path so iOS can route it into the app.
+    const root = location.pathname.replace(/[^/]*$/, "").replace(/app\/$/, "");
+    const joinUrl = `${location.origin}${root}join/?s=${encodeURIComponent(st.slug ?? st.id)}`;
     return `${seg}
     <div class="card row">${storeMark(st, 64)}<span class="grow"><span class="title" style="font-size:18px">${esc(st.name)}</span><br><span class="sub">${esc(st.tagline ?? "")}</span></span>
       <label class="btn btn-secondary" style="min-height:40px">Change logo<input type="file" accept="image/png,image/jpeg,image/webp" data-change="upload-logo" class="visually-hidden"></label></div>
